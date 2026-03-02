@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/output.css}">
+</head>
+<body class="min-h-screen flex flex-col bg-[#1F51FF]">
+
+<!-- Pakai fragment navbar -->
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container mx-auto px-4 mt-8 flex-grow">
+    <div class="p-8 bg-white rounded-xl shadow-2xl">
+        <h1 class="text-4xl sm:text-5xl font-light text-gray-900 tracking-tight" th:text="${title}">Title</h1>
+        <p class="mt-4 text-xl text-gray-600" th:text="${description}">Description</p>
+        <hr class="my-6 border-gray-200">
+        <h5 class="text-lg font-semibold text-gray-800">Jelajahi Produk:</h5>
+        <div class="mt-5 flex flex-wrap gap-3">
+            <a th:href="@{/products}" class="inline-flex justify-center items-center px-5 py-2.5 text-sm font-medium border-blue-600 text-blue-600 bg-transparent border rounded-lg hover:bg-blue-700 hover:text-white transition-colors shadow-sm">Semua Produk</a>
+            <a th:href="@{/products/category/Elektronik}" class="inline-flex justify-center items-center px-5 py-2.5 text-sm border-blue-600 font-medium text-blue-600 bg-transparent rounded-lg border hover:bg-blue-700 hover:text-white transition-colors">Elektronik</a>
+            <a th:href="@{/products/category/Buku}" class="inline-flex justify-center items-center px-5 py-2.5 text-sm font-medium border-blue-600 text-blue-600 bg-transparent border rounded-lg hover:bg-blue-700 hover:text-white transition-colors">Buku</a>
+            <a th:href="@{/products/category/Makanan}" class="inline-flex justify-center items-center px-5 py-2.5 text-sm font-medium border-blue-600 text-blue-600 bg-transparent border rounded-lg hover:bg-blue-700 hover:text-white transition-colors">Makanan</a>
+        </div>
+    </div>
+</div>
+
+<!-- Pakai fragment footer -->
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>

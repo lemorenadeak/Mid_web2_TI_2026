@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Daftar Produk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" th:href="@{/css/output.css}">
+</head>
+<body class="min-h-screen flex flex-col bg-[#1F51FF]">
+
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container mx-auto px-4 mt-8 flex-grow">
+    <div class="bg-white p-6 rounded-xl shadow-xl">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6" th:text="${title}">Judul</h1>
+
+        <form th:action="@{/products/search}" method="get" class="mb-6 max-w-md">
+            <div class="flex shadow-sm">
+                <input type="text" name="keyword" th:value="${keyword}"
+                       class="w-full border border-gray-300 rounded-l-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                       placeholder="Cari produk...">
+                <button type="submit" class="bg-black text-white px-6 py-2 rounded-r-lg hover:bg-gray-800 transition">Cari</button>
+            </div>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+            <span class="text-gray-600 text-sm font-medium">Filter:</span>
+            <a th:href="@{/products}" class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-xs hover:bg-gray-300">Semua</a>
+            <a th:href="@{/products/category/Elektronik}" class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs hover:bg-blue-200">Elektronik</a>
+            <a th:href="@{/products/category/Buku}" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs hover:bg-green-200">Buku</a>
+            <a th:href="@{/products/category/Makanan}" class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs hover:bg-yellow-200">Makanan</a>
+        </div>
+
+        <p class="text-sm text-gray-500 mb-4">
+            Menampilkan <span class="font-bold text-gray-800" th:text="${totalProducts}">0</span> produk
+        </p>
+
+        <div th:if="${!products.isEmpty()}" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-gray-900 text-white">
+                <tr>
+                    <th class="px-4 py-3">No</th>
+                    <th class="px-4 py-3">Nama Produk</th>
+                    <th class="px-4 py-3">Kategori</th>
+                    <th class="px-4 py-3">Harga</th>
+                    <th class="px-4 py-3">Stok</th>
+                    <th class="px-4 py-3">Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="product, iterStat : ${products}"
+                    class="border-b hover:bg-gray-50 hover:translate-y-[-2px] transition-all duration-200">
+                    <td class="px-4 py-4" th:text="${iterStat.count}">1</td>
+                    <td class="px-4 py-4 font-medium" th:text="${product.name}">Nama</td>
+                    <td class="px-4 py-4">
+                        <a th:href="@{/products/category/{cat}(cat=${product.category})}"
+                           th:text="${product.category}" class="text-blue-500 hover:underline">Kategori</a>
+                    </td>
+                    <td class="px-4 py-4 font-mono" th:text="'Rp ' + ${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}">Rp 0</td>
+                    <td class="px-4 py-4">
+                            <span th:text="${product.stock}"
+                                  th:class="${product.stock < 20 ? 'text-red-600 font-bold' : 'text-green-600'}">0</span>
+                    </td>
+                    <td class="px-4 py-4">
+                        <a th:href="@{/products/{id}(id=${product.id})}"
+                           class="bg-cyan-500 text-white px-3 py-1 rounded text-sm hover:bg-cyan-600 transition">Detail</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${products.isEmpty()}" class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+            <p class="text-yellow-700">Tidak ada produk yang ditemukan.</p>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>
